@@ -1,0 +1,317 @@
+{
+  "EmbeddedTextures": [
+    {
+      "name": "10.png",
+      "sha": "249f8e0dca8d7de9d3b22504f92f459a9090100e",
+      "size": 253118
+    },
+    {
+      "name": "11.png",
+      "sha": "4ab759b2f0624c7fc395cd81181637fd5323e05e",
+      "size": 393966
+    },
+    {
+      "name": "13.png",
+      "sha": "74f1eea27043e6750c40e6046aceacf2115cde92",
+      "size": 26858
+    },
+    {
+      "name": "17.png",
+      "sha": "27cf816901d1e2f7f9cfe16fd5a6ca2ce01966ed",
+      "size": 161238
+    },
+    {
+      "name": "18.png",
+      "sha": "be29f8ff49fccbead3d17a66c6fd56e280fcc3f9",
+      "size": 26431
+    },
+    {
+      "name": "2.png",
+      "sha": "3a6b187f313180910a8ac3ed925dd76db19ca583",
+      "size": 67459
+    },
+    {
+      "name": "22.png",
+      "sha": "2f089193104a0aeb699601bbd76a8107ec7f4737",
+      "size": 70035
+    },
+    {
+      "name": "23.png",
+      "sha": "8ec5e86ba92484cadcf4ffe1bd28a75101e44357",
+      "size": 612950
+    },
+    {
+      "name": "24.png",
+      "sha": "6926b28f1c354d2468c0acb65cf41e51b4b56c80",
+      "size": 459951
+    },
+    {
+      "name": "7.png",
+      "sha": "b4dbb74b9090dee0b5e7fd97a021a56aa8daa60e",
+      "size": 265726
+    }
+  ],
+  "EmbeddedTextures_DRMFREE": [
+    {
+      "name": "10.png",
+      "sha": "09b47efbc62788af30fda849fa1bfd25d32431ef",
+      "size": 253334
+    },
+    {
+      "name": "11.png",
+      "sha": "a501eee7f97f0a98c03b0ef84b29a2cc1c2239d1",
+      "size": 394251
+    },
+    {
+      "name": "13.png",
+      "sha": "fe9a8235c247d2cee816a1383f20e1e67a67e47c",
+      "size": 27172
+    },
+    {
+      "name": "17.png",
+      "sha": "c7229509ac9274f39a97ab2ee6a16826ea675c63",
+      "size": 161409
+    },
+    {
+      "name": "18.png",
+      "sha": "74f0d7d4eee208d62461940e1527ef14f43d2081",
+      "size": 26582
+    },
+    {
+      "name": "2.png",
+      "sha": "533baca473994f121c6b7f3e939f6d58dd2d9f62",
+      "size": 67603
+    },
+    {
+      "name": "22.png",
+      "sha": "606752fe90c271c8445c99309497ab57c56eb4a5",
+      "size": 70242
+    },
+    {
+      "name": "23.png",
+      "sha": "9941021b8a40a78210ce3322337f250b9d3c48c9",
+      "size": 612452
+    },
+    {
+      "name": "24.png",
+      "sha": "a4867bec5471ee3ad11886dad82a970d07038010",
+      "size": 459678
+    },
+    {
+      "name": "7.png",
+      "sha": "7043fb6478dd9ec99f3ee408a3724ad019df001e",
+      "size": 266254
+    }
+  ],
+  "fonts": [
+    {
+      "name": "fnt_comicsans.png",
+      "sha": "6a316dd0a88fac5e83d86b36a0839b821e1cc66c",
+      "size": 60341
+    },
+    {
+      "name": "fnt_curs.png",
+      "sha": "2aa7d794b96f3371d53ca4c665c0c39cd778b12b",
+      "size": 123480
+    },
+    {
+      "name": "fnt_ja_main.png",
+      "sha": "71de7ec796ac6ac7fba9b1c350cfe78d6fc9986a",
+      "size": 111915
+    },
+    {
+      "name": "fnt_ja_maintext.png",
+      "sha": "e917e5dc7957594a3bf532cddc23e108fb7f2e5c",
+      "size": 83596
+    },
+    {
+      "name": "fnt_main.png",
+      "sha": "5eb75eee9db8f3249ec1ffbc571a96062cbaf9ca",
+      "size": 89155
+    },
+    {
+      "name": "fnt_maintext.png",
+      "sha": "5922dec66a9c8195367866604f3a67d12a3affe8",
+      "size": 404824
+    },
+    {
+      "name": "fnt_papyrus.png",
+      "sha": "14f34bf5ab9990cabde85ea775a72a050dc8a669",
+      "size": 58127
+    },
+    {
+      "name": "fnt_plain.png",
+      "sha": "02787b4d11ca459ed2a38e9946bbca4ad36771c7",
+      "size": 211887
+    },
+    {
+      "name": "fnt_plainbig.png",
+      "sha": "675f44dc435469f3f2a2f69d65ae0da980f4ec4d",
+      "size": 11198
+    },
+    {
+      "name": "glyphs_fnt_comicsans.csv",
+      "sha": "23095b9cf569b686dc14ec4c8042ad28d51af6eb",
+      "size": 65407
+    },
+    {
+      "name": "glyphs_fnt_curs.csv",
+      "sha": "7b2d942211050e7dbc4f76ee507b56183e3d98d8",
+      "size": 300679
+    },
+    {
+      "name": "glyphs_fnt_ja_main.csv",
+      "sha": "54bffdba1fcbd6ac1444f917dc0b6ee738c770d5",
+      "size": 85581
+    },
+    {
+      "name": "glyphs_fnt_ja_maintext.csv",
+      "sha": "f07e3ceb4e85e4eb8b0f8905e895228b4d3c76db",
+      "size": 81480
+    },
+    {
+      "name": "glyphs_fnt_main.csv",
+      "sha": "f55b95dbb256749846b72e38813f9be72f8af7d7",
+      "size": 72425
+    },
+    {
+      "name": "glyphs_fnt_maintext.csv",
+      "sha": "7b00f8b7e2c1c455a3f094843867fa4a865e5d94",
+      "size": 308052
+    },
+    {
+      "name": "glyphs_fnt_papyrus.csv",
+      "sha": "91bd88dfbc9fcb8e3fa624e56ff0fc97851cb295",
+      "size": 66597
+    },
+    {
+      "name": "glyphs_fnt_plain.csv",
+      "sha": "eb858a88eb3946720b850c59f10cb80a6c1acb1b",
+      "size": 309029
+    },
+    {
+      "name": "glyphs_fnt_plainbig.csv",
+      "sha": "0e0065e3c86830ba4a18c111d837ba9e8f06c626",
+      "size": 2248
+    }
+  ],
+  "codes": [
+    {
+      "name": "gml_Object_obj_FinalWriter_Draw_0.gml",
+      "sha": "7825cd8f4d9cfb10e21dc01e698e57c922cf810a",
+      "size": 626
+    },
+    {
+      "name": "gml_Object_obj_alphystrigger1_Step_0.gml",
+      "sha": "4d9db08097d77c81748d51e371f0a9502b12d4a6",
+      "size": 12237
+    },
+    {
+      "name": "gml_Object_obj_base_writer_Draw_0.gml",
+      "sha": "d658321b240bdc4837689cf7560bae571b40b8a2",
+      "size": 15040
+    },
+    {
+      "name": "gml_Object_obj_credits_short_Alarm_5.gml",
+      "sha": "4d43cb5cf504b1fa1715fdb1c5a88df012a0a32a",
+      "size": 311
+    },
+    {
+      "name": "gml_Object_obj_credits_short_Draw_0.gml",
+      "sha": "92e1410cdfa20c5ef3ac929b9e6597621a245580",
+      "size": 11578
+    },
+    {
+      "name": "gml_Object_obj_endflowey_regret_Create_0.gml",
+      "sha": "81f22596e9a6fbc0b28f6bcc3080e9812134593a",
+      "size": 559
+    },
+    {
+      "name": "gml_Object_obj_friendgraph_Draw_0.gml",
+      "sha": "58c60151fb7a2977981736a3afc1508b1558094d",
+      "size": 815
+    },
+    {
+      "name": "gml_Object_obj_intromenu_Draw_0.gml",
+      "sha": "55c5de109eaf676551a84e9d057e519bcf576087",
+      "size": 2200
+    },
+    {
+      "name": "gml_Object_obj_overworldcontroller_Draw_0.gml",
+      "sha": "c2b1e773b0c52137afc6c06e1c92d569c7c0516d",
+      "size": 22885
+    },
+    {
+      "name": "gml_Object_obj_screen_Other_4.gml",
+      "sha": "a5ce6e0289ac496046cfe97ed47f48737f75d2a9",
+      "size": 120
+    },
+    {
+      "name": "gml_Object_obj_screen_Step_2.gml",
+      "sha": "725557fa7c5e34895fd526cdba76ce3ea183e384",
+      "size": 826
+    },
+    {
+      "name": "gml_Object_obj_wordfall_Create_0.gml",
+      "sha": "7e630ec47aa05d8b484a578b8539139d1726f09b",
+      "size": 1421
+    },
+    {
+      "name": "gml_Script_SCR_TEXTTYPE.gml",
+      "sha": "ae5dc71830daf07a21d9d35e24eedef428d57426",
+      "size": 17310
+    },
+    {
+      "name": "gml_Script_scr_binfowrite.gml",
+      "sha": "f6e0d2394849a5c1186bf30f3dce5b408c7e680b",
+      "size": 2125
+    },
+    {
+      "name": "gml_Script_scr_draw_name_curs.gml",
+      "sha": "e75f08aa5f5e3a6c0694b4bb0f546fcd3dc771f1",
+      "size": 592
+    },
+    {
+      "name": "gml_Script_scr_gettext.gml",
+      "sha": "df236cf1ae9ca1c3581fbbd72abffbbbaf9420c2",
+      "size": 5470
+    },
+    {
+      "name": "gml_Script_scr_hardmodename.gml",
+      "sha": "0452057adb20cd80a9736bac3aa0f683a8be21fa",
+      "size": 125
+    },
+    {
+      "name": "gml_Script_scr_namingscreen.gml",
+      "sha": "c69dc40b74003933212ed5aae9690e8672f84462",
+      "size": 46215
+    },
+    {
+      "name": "gml_Script_scr_namingscreen_check.gml",
+      "sha": "05ccd0c2f935ba8899b7406f47e227599bd02b14",
+      "size": 6598
+    },
+    {
+      "name": "gml_Script_scr_namingscreen_setup.gml",
+      "sha": "d559c7bdf0a3375a3c15fccd6ffd3de40814a471",
+      "size": 5218
+    },
+    {
+      "name": "gml_Script_textdata_en.gml",
+      "sha": "1c9126103bae235c3d1a496642e007c4397fcf6c",
+      "size": 1865431
+    },
+    {
+      "name": "gml_Script_textdata_ja.gml",
+      "sha": "d64b90195e9dfe5b093b98415bf937c757f01b89",
+      "size": 2018287
+    }
+  ],
+  "sound": [
+    {
+      "name": "snd_wonderfulidea.wav",
+      "sha": "18ea68bb1dbc6ceb50d88caa63b21c14da1dc6a2",
+      "size": 426676
+    }
+  ]
+}

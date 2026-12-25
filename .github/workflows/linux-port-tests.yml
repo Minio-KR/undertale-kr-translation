@@ -1,0 +1,25 @@
+name: Linux patcher tests
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'linux-port/**'
+      - '.github/workflows/linux-port-tests.yml'
+  pull_request:
+    paths:
+      - 'linux-port/**'
+      - '.github/workflows/linux-port-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install actual xdelta3
+        run: sudo apt-get update && sudo apt-get install -y xdelta3
+      - name: Run synthetic Linux tests
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest discover -s linux-port/tests -v
