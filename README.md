@@ -22,4 +22,4 @@ README 작성 예정
 
 ## Linux Steam판 한국어 패치
 
-Linux 네이티브 Steam판의 설치 경로 자동 검색·수동 선택·백업·복원 및 배포 델타 생성 작업은 [linux-port/README.md](linux-port/README.md)를 참고하세요. Linux 네이티브판 실기 검증을 완료했으며, 일반 사용자용 배포 파일은 Linux 릴리스 자산이 제공될 때 사용할 수 있습니다.
+Linux 네이티브 Steam판의 설치 경로 자동 검색·수동 선택·백업·복원 및 배포 델타 생성 작업은 [linux-port/README.md](linux-port/README.md)를 참고하세요.
