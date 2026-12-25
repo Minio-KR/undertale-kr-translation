@@ -1,8 +1,8 @@
-# Linux Steam UNDERTALE 한국어 패치 v4 (개발 중)
+# Linux Steam UNDERTALE 한국어 패치 v4
 
 이 디렉터리는 미니오의 1.08 한국어 패치 v4를 Linux 네이티브 Steam판에 설치할 수 있도록 하는 작업이다. Wine/Proton으로 Windows판을 실행하지 않는다. 번역 리소스는 기존 저장소의 것을 그대로 사용하며, 게임 원본 데이터는 포함하지 않는다.
 
-**현재 상태**: 설치·복원·Steam 경로 탐색 구조 및 소스 기반 패치 자동화 구현. 실제 Linux `game.unx`에 대한 UMT 적용과 게임 플레이 검증 전에는 완성 릴리스가 아니다. 배포용 `linux-steam-v4.xdelta`와 검증 JSON은 아직 포함되어 있지 않다.
+**현재 상태**: Linux Steam 1.08에서 소스 기반 한글화, 원본 복원, XDelta 생성 및 재설치를 실기 검증했다. 다만 정식 릴리스 자산(`linux-steam-v4.xdelta`, 검증 JSON)은 유지보수자 배포 전까지 저장소에 포함하지 않는다. 확인 범위는 아래 검증 결과를 참고한다.
 
 ## 일반 사용자용 (Linux 배포용 델타가 제공되는 릴리스부터)
 
@@ -25,7 +25,7 @@ python3 install.py --restore
 
 원본은 `assets/game.unx.underpatcher-v4.orig`로 백업하고 검증된 결과만 `game.unx`에 교체한다. 손상, 중복 설치, 잘못된 버전, 충돌하는 백업은 원본을 덮어쓰지 않는다. 이미 동일한 패치가 적용된 경우 재설치는 필요 없다. 복원은 검증된 원본 백업을 사용하며 백업을 남긴다. Steam 무결성 검사/게임 업데이트로 패치가 제거될 수 있다. `data.win` 또는 `game.ios`는 지원하지 않는다.
 
-## 개발/실기 테스트용: 현재 develop에서 실행 가능하도록 준비한 경로
+## 개발/실기 테스트용: 번역 리소스에서 직접 빌드
 
 필요 파일:
 
@@ -36,8 +36,7 @@ python3 install.py --restore
 - Python 3.9 이상, 배포 델타를 생성하려면 xdelta3
 
 ```sh
-git clone --branch develop https://github.com/che5ya/undertale-kr-translation.git
-cd undertale-kr-translation
+cd /path/to/undertale-kr-translation
 python3 linux-port/install.py --list
 ```
 
@@ -53,17 +52,23 @@ CLI에 실행 권한이 없으면 `chmod +x`를 실행 파일에 적용한다. C
 
 `build.py`는 원본을 교체하지 않고 별도 출력만 생성하는 하위 도구다. Steam Linux v1.08 원본 MD5: `e996649a751e5dc5182b8416168042b5`. Humble Linux 체크섬은 하위 실험 도구에만 존재하며 설치기는 Steam만 지원한다. 참고: [UMT 버전별 체크섬](https://underminersteam.github.io/reference/undertale-deltarune-versions/).
 
-### 실제 데이터 검증 시나리오
+### 검증 결과 (Linux Steam 1.08)
 
-- [ ] Linux 가상 환경/Steam에서 `--list`, 자동 선택, 수동 경로 선택(공백/한글 포함), 별도 라이브러리 검증
-- [ ] Steam Linux 1.08 원본 일치 확인, UMT 가져오기 및 출력 데이터 재읽기 성공
-- [ ] 실제 데이터에 대한 텍스처 페이지 및 이름 기반 코드 확인 (같은 페이지 크기만으로 같은 레이아웃이 보장되지는 않음)
-- [ ] 게임 부팅, 한국어 메인 메뉴/이름 입력, 일반 대사와 전투, 글꼴 및 그래픽 깨짐, 저장/재실행
-- [ ] Steam 표준 라이브러리와 사용자 지정 라이브러리
-- [ ] 실기 Surface Pro 1/antiX Linux에서 동일 테스트
-- [ ] 재설치, 원본 복원, Steam 무결성 검사 후 다시 설치
+| 환경 | 검증 | 결과 |
+| --- | --- | --- |
+| GitHub Actions Ubuntu | 가상 FORM 데이터, Steam 경로 검색, 체크섬, xdelta3 생성/적용, 중복 설치, 백업/복원, 오류 처리 | 15개 테스트 통과 |
+| GitHub Actions Ubuntu | 실제 UndertaleModCli 0.9.2.0, 복수 스크립트 실행 순서, 출력 저장 | 통과 |
+| Surface Pro 1 / antiX x86-64 (Steam 네이티브) | 실제 원본 식별, v4 리소스 가져오기, 출력 데이터 재읽기 및 설치 | 통과 |
+| 동일 실기 (테스터 확인) | 한글화된 게임 정상 실행 | 통과 |
+| 동일 실기 | XDelta 배포 후보 생성, encode/decode round-trip 체크섬 검증, 원본 복원, 일반 사용자 모드 재설치 | 통과 |
+| 동일 실기 (테스터 확인) | 재설치 후 게임 정상 동작 | 통과 |
 
-기록에는 배포판/아키텍처, Steam 설치 방식, `game.unx` 원본 및 결과 체크섬, UMT 버전, 로그 및 실패 화면을 포함한다. 게임 원본 파일이나 전체 패치된 데이터 파일을 GitHub에 커밋하지 않는다.
+- 실제 원본 MD5: `e996649a751e5dc5182b8416168042b5`
+- 실제 한글화 결과 SHA-256: `a188270a5539756e6358555715753924f20307a5b5be87995e2742a0602eaaa3`
+- [GitHub Actions 테스트 결과](https://github.com/che5ya/undertale-kr-translation/actions/runs/51718759667)
+- 다른 실제 Linux 배포판, Steam Deck, Flatpak/Snap 및 다양한 게임 플레이 경로의 추가 실기 검증은 별도 수행이 필요하다. 자동 테스트가 지원하는 경로 검색과 실제 배포판별 실기 확인을 구분한다.
+
+게임 원본 파일이나 전체 패치된 데이터 파일을 GitHub에 커밋하지 않는다.
 
 ## 배포 후보 생성 (유지보수자)
 
@@ -76,12 +81,32 @@ python3 linux-port/install.py --build-from-source \
   --export-delta "$PWD/linux-port/linux-steam-v4.xdelta"
 ```
 
+이미 테스트를 성공적으로 완료한 설치의 검증된 원본 백업과 패치된 데이터를 사용할 경우 재빌드 없이 배포 후보를 생성할 수도 있다. `game` 경로를 실제 Steam 설치 경로로 바꾼다.
+
+```sh
+PYTHONPATH=linux-port python3 - <<'PY'
+from pathlib import Path
+from install import export_delta, backup_path
+
+game = Path.home() / ".local/share/Steam/steamapps/common/Undertale/assets/game.unx"
+export_delta(backup_path(game), game, Path("linux-port/linux-steam-v4.xdelta"))
+PY
+```
+
 생성된 `.xdelta`와 `.xdelta.json`은 원본+델타로 재생성한 데이터의 SHA-256을 확인한다. 실제 게임 테스트가 통과하기 전에는 배포하지 않는다. 릴리스에는 다음 파일만 필요하며 게임 데이터/UMT/번역 리소스 전체를 다시 포함할 필요가 없다.
 
 - `install.py`, `build.py`, `README.md`
 - `linux-steam-v4.xdelta`, `linux-steam-v4.xdelta.json`
 
-릴리스 후보를 별도의 깨끗한 Steam 설치에 일반 사용자 방식으로 적용·복원 검증한다. 통과 후 원본 배포처 유지보수자에게 PR로 기능 반영과 릴리스 자산 추가를 제안한다. 이 브랜치는 기존 Windows 배포 흐름을 바꾸지 않는다.
+배포 후보 ZIP 예시(저장소 루트에서):
+
+```sh
+zip -j UnderPatcher-Linux-v4.zip \
+  linux-port/install.py linux-port/build.py linux-port/README.md \
+  linux-port/linux-steam-v4.xdelta linux-port/linux-steam-v4.xdelta.json
+```
+
+릴리스 후보는 깨끗한 Steam 설치 또는 원본 복원 상태에서 일반 사용자 방식으로 적용·복원 및 게임 실행을 검증한다. 기존 Windows 패치 흐름은 바꾸지 않는다.
 
 ## 자동화 테스트 (게임 데이터가 없는 환경)
 

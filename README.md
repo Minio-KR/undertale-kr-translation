@@ -20,6 +20,6 @@ README 작성 예정
    5) Data/Sprites -> 'spr_wordfall4' -> Textures '...' -> <br>Source position/size '992' / '2016' / '32' / '15'<br>- Target position/size '2' / '1' / '32' / '15'<br>- Bounding size '35' / '17'
    6) Data/Sprites -> 'spr_wordfall5' -> Textures '...' -> <br>Source position/size '976' / '2032' / '48' / '15'<br>- Target position/size '2' / '1' / '48' / '15'<br>- Bounding size '50' / '17'
 
-## Linux Steam판 한국어 패치 (개발 중)
+## Linux Steam판 한국어 패치
 
-Linux 네이티브 Steam판의 설치 경로 자동 검색·수동 선택·백업·복원 및 배포 델타 생성 작업은 [linux-port/README.md](linux-port/README.md)를 참고하세요. 실제 게임 검증 및 정식 Linux 릴리스 전에는 개발용입니다.
+Linux 네이티브 Steam판의 설치 경로 자동 검색·수동 선택·백업·복원 및 배포 델타 생성 작업은 [linux-port/README.md](linux-port/README.md)를 참고하세요. Linux 네이티브판 실기 검증을 완료했으며, 일반 사용자용 배포 파일은 Linux 릴리스 자산이 제공될 때 사용할 수 있습니다.
