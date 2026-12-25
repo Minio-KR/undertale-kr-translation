@@ -49,7 +49,7 @@ python3 linux-port/install.py --build-from-source \
   --importers "$HOME/Downloads/UndertaleModTool-0.9.2.0/UndertaleModTool/Scripts/Resource Importers"
 ```
 
-CLI에 실행 권한이 없으면 `chmod +x`를 실행 파일에 적용한다. CLI는 지원되는 Linux 배포판/아키텍처에서 동작해야 한다. source mode는 v4 Git blob SHA-1과 정확한 Linux Steam 1.08 체크섬을 확인하고 임시 복사본을 패치한다. 불일치 시 중단한다. 폰트/스프라이트 수동 변경도 자동화한다. `game.unx.underpatcher-v4.log`를 보존한다.
+CLI에 실행 권한이 없으면 `chmod +x`를 실행 파일에 적용한다. CLI는 지원되는 Linux 배포판/아키텍처에서 동작해야 한다. source mode는 v4 Git blob SHA-1과 정확한 Linux Steam 1.08 체크섬을 확인하고 임시 복사본을 패치한다. 불일치 시 중단한다. 폰트/스프라이트 수동 변경도 자동화한다. `game.unx.underpatcher-v4.log`를 보존한다. 재시도마다 `.1.log`, `.2.log`처럼 별도 로그를 남긴다. 출력된 로그 경로를 확인한다.
 
 `build.py`는 원본을 교체하지 않고 별도 출력만 생성하는 하위 도구다. Steam Linux v1.08 원본 MD5: `e996649a751e5dc5182b8416168042b5`. Humble Linux 체크섬은 하위 실험 도구에만 존재하며 설치기는 Steam만 지원한다. 참고: [UMT 버전별 체크섬](https://underminersteam.github.io/reference/undertale-deltarune-versions/).
 

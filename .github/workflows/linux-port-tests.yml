@@ -23,3 +23,43 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: '1'
         run: python3 -m unittest discover -s linux-port/tests -v
+      - name: Smoke-test the actual UndertaleModCli 0.9.2.0 script parser
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          curl --fail --location --retry 3 \
+            https://github.com/UnderminersTeam/UndertaleModTool/releases/download/0.9.2.0/UTMT_CLI_v0.9.2.0-Ubuntu.zip \
+            --output "$tmp/utmt.zip"
+          echo "d182f00c0e5ced8d9252aa1f796374cfee077a3889a658e70b68685f9cd559c7  $tmp/utmt.zip" | sha256sum --check -
+          unzip -q "$tmp/utmt.zip" -d "$tmp/utmt"
+          cli="$(find "$tmp/utmt" -type f -name UndertaleModCli -print -quit)"
+          test -n "$cli"
+          chmod +x "$cli"
+          "$cli" new --output "$tmp/smoke.unx"
+          python3 - "$cli" "$tmp" <<'PY'
+          import subprocess
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, "linux-port")
+          from build import build_cli_command
+          cli, directory = Path(sys.argv[1]), Path(sys.argv[2])
+          scripts = []
+          markers = ("UMT_SMOKE_FIRST", "UMT_SMOKE_SECOND")
+          for index, marker in enumerate(markers):
+              script = directory / f"smoke script {index}.csx"
+              script.write_text(f'System.Console.WriteLine("{marker}");\n')
+              scripts.append(script)
+          result = subprocess.run(
+              build_cli_command(cli, directory / "smoke.unx", scripts, directory / "out.unx"),
+              input="", text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+              timeout=120, cwd=directory,
+          )
+          print(result.stdout)
+          result.check_returncode()
+          assert all(marker in result.stdout for marker in markers), "Not all scripts executed"
+          assert result.stdout.index(markers[0]) < result.stdout.index(markers[1]), "Script order changed"
+          assert (directory / "out.unx").is_file(), "CLI output missing"
+          PY

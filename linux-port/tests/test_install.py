@@ -65,6 +65,21 @@ class SteamDiscoveryTests(unittest.TestCase):
 
 
 class InstallationTests(unittest.TestCase):
+    def test_each_build_attempt_preserves_a_complete_log(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            game = root / 'game.unx'
+            log = root / 'temporary.patch.log'
+            log.write_text('first error')
+            original = install.preserve_build_log(log, game)
+            log.write_text('second error including details')
+            second = install.preserve_build_log(log, game)
+            self.assertEqual(original.name, 'game.unx.underpatcher-v4.log')
+            self.assertEqual(second.name, 'game.unx.underpatcher-v4.1.log')
+            self.assertEqual(original.read_text(), 'first error')
+            self.assertEqual(second.read_text(), 'second error including details')
+
+
     def test_publish_backup_then_restore(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

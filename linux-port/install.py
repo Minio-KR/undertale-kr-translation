@@ -207,6 +207,21 @@ def run_xdelta(delta, source, target, metadata):
         raise InstallError('패치 결과 SHA-256 검증 실패. 원본은 변경되지 않았습니다.')
 
 
+def preserve_build_log(log, game):
+    # Each attempt keeps a complete diagnostic log; never replace an earlier log.
+    prefix = game.name + '.underpatcher-v4'
+    index = 0
+    while True:
+        suffix = f'.{index}.log' if index else '.log'
+        destination = game.with_name(prefix + suffix)
+        try:
+            with log.open('rb') as src, destination.open('xb') as dst:
+                shutil.copyfileobj(src, dst)
+            return destination
+        except FileExistsError:
+            index += 1
+
+
 def build_local(args, game, output):
     cli = args.cli or os.environ.get('UNDERTALE_MOD_CLI')
     importers = args.importers or os.environ.get('UNDERTALE_MOD_IMPORTERS')
@@ -215,20 +230,19 @@ def build_local(args, game, output):
     config = argparse.Namespace(game=game, output=output, source=args.source or ROOT.parent,
                                 cli=Path(cli).expanduser(), importers=Path(importers).expanduser(),
                                 timeout=args.timeout)
+    log = Path(str(output) + '.patch.log')
+    log_dest = None
     try:
-        build.run_patch(config)
-    finally:
-        log = Path(str(output) + '.patch.log')
-        if log.is_file():
-            # Keep local diagnostic output even when the staged directory is removed.
-            log_dest = game.with_name(game.name + '.underpatcher-v4.log')
-            try:
-                with log_dest.open('xb') as f, log.open('rb') as src:
-                    shutil.copyfileobj(src, f)
+        try:
+            build.run_patch(config)
+        finally:
+            if log.is_file():
+                log_dest = preserve_build_log(log, game)
                 print(f'빌드 로그: {log_dest}')
-            except FileExistsError:
-                print(f'기존 로그 보존: {log_dest}; 새 로그의 마지막 20줄:')
-                print('\n'.join(log.read_text(encoding='utf-8', errors='replace').splitlines()[-20:]))
+    except build.PatchError as exc:
+        if log_dest is not None:
+            raise InstallError(str(exc).replace(str(log), str(log_dest))) from exc
+        raise
 
 
 def publish(game, staged, expected_md5):

@@ -122,6 +122,17 @@ def validate_report(report, texture_ids):
             raise PatchError(f'Missing verification marker: {marker}')
 
 
+def build_cli_command(cli, working, scripts, patched):
+    # System.CommandLine requires a separate option token for each array item
+    # unless AllowMultipleArgumentsPerToken is enabled. UMT 0.9.2.0 does not
+    # enable it for --scripts, so repeat the option and preserve script order.
+    command = [str(cli), 'load', str(working)]
+    for script in scripts:
+        command.extend(['--scripts', str(script)])
+    command.extend(['--output', str(patched), '--verbose'])
+    return command
+
+
 def run_patch(args):
     source_file = required_file(args.game)
     variant = identify(source_file)
@@ -145,9 +156,7 @@ def run_patch(args):
         patched = temp / 'result.unx'
         shutil.copyfile(source_file, working)
         preflight = create_work_scripts(temp, assets)
-        command = [str(cli), 'load', str(working), '--scripts', str(preflight),
-                   *[str(p) for p in scripts], str(ROOT / 'metadata.csx'),
-                   '--output', str(patched), '--verbose']
+        command = build_cli_command(cli, working, [preflight, *scripts, ROOT / 'metadata.csx'], patched)
         # The upstream prompts, in order: texture directory, fonts directory,
         # GML directory, link code? N, sound file, replace properties? N.
         # The final N is harmless if the optional sound question is not asked.

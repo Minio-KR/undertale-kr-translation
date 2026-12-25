@@ -40,6 +40,24 @@ class PatchSafetyTests(unittest.TestCase):
         with self.assertRaises(port.PatchError):
             port.validate_report('[LINUX-PORT] PREFLIGHT_OK', port.TEXTURE_IDS)
 
+    def test_cli_repeats_scripts_option_preserving_order_and_paths(self):
+        cli = Path('/tools/UTMT CLI/UndertaleModCli')
+        original = Path('/game data/game.unx')
+        result = Path('/game data/patched.unx')
+        scripts = [
+            Path('/temp/preflight.csx'),
+            Path('/tools/Resource Importers/ImportAllEmbeddedTextures.csx'),
+            Path('/tools/Resource Importers/ImportFonts.csx'),
+            Path('/tools/Resource Importers/ImportGML.csx'),
+            Path('/tools/Resource Importers/ImportSingleSound.csx'),
+            Path('/patch/metadata.csx'),
+        ]
+        command = port.build_cli_command(cli, original, scripts, result)
+        self.assertEqual(command[:3], [str(cli), 'load', str(original)])
+        self.assertEqual(command[-3:], ['--output', str(result), '--verbose'])
+        self.assertEqual(command[3:-3:2], ['--scripts'] * len(scripts))
+        self.assertEqual(command[4:-3:2], [str(script) for script in scripts])
+
     def test_existing_output_preserved(self):
         with tempfile.TemporaryDirectory() as folder:
             folder = Path(folder)
