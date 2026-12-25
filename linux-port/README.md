@@ -1,13 +1,13 @@
 # Linux Steam UNDERTALE 한국어 패치 v4
 
-이 디렉터리는 미니오의 1.08 한국어 패치 v4를 Linux 네이티브 Steam판에 설치할 수 있도록 하는 작업이다. Wine/Proton으로 Windows판을 실행하지 않는다. 번역 리소스는 기존 저장소의 것을 그대로 사용하며, 게임 원본 데이터는 포함하지 않는다.
+Wine/Proton으로 Windows판을 실행하지 않는다. 번역 리소스는 기존 저장소의 것을 그대로 사용하며, 게임 원본 데이터는 포함하지 않는다.
 
 **현재 상태**: Linux Steam 1.08에서 소스 기반 한글화, 원본 복원, XDelta 생성 및 재설치를 실기 검증했다. 다만 정식 릴리스 자산(`linux-steam-v4.xdelta`, 검증 JSON)은 유지보수자 배포 전까지 저장소에 포함하지 않는다. 확인 범위는 아래 검증 결과를 참고한다.
 
 ## 일반 사용자용 (Linux 배포용 델타가 제공되는 릴리스부터)
 
 1. Steam에서 UNDERTALE의 **Linux 네이티브판**을 설치하고 게임을 종료한다. 호환성 강제 설정(Proton)을 해제한다.
-2. 릴리스의 Linux 패치 압축을 푼다. Python 3.9 이상, `xdelta3`를 OS 패키지 관리자로 설치한다. 예: Debian/Ubuntu/antiX: `sudo apt install python3 xdelta3`.
+2. 릴리스의 Linux 패치 압축을 푼다. Python 3.9 이상, `xdelta3`를 OS 패키지 관리자로 설치한다. 예: Debian 계열: `sudo apt install python3 xdelta3`.
 3. 압축을 푼 폴더에서 실행한다.
 
 ```sh
@@ -58,7 +58,7 @@ CLI에 실행 권한이 없으면 `chmod +x`를 실행 파일에 적용한다. C
 | --- | --- | --- |
 | GitHub Actions Ubuntu | 가상 FORM 데이터, Steam 경로 검색, 체크섬, xdelta3 생성/적용, 중복 설치, 백업/복원, 오류 처리 | 15개 테스트 통과 |
 | GitHub Actions Ubuntu | 실제 UndertaleModCli 0.9.2.0, 복수 스크립트 실행 순서, 출력 저장 | 통과 |
-| Surface Pro 1 / antiX x86-64 (Steam 네이티브) | 실제 원본 식별, v4 리소스 가져오기, 출력 데이터 재읽기 및 설치 | 통과 |
+| Debian 계열 x86-64 (Steam 네이티브) | 실제 원본 식별, v4 리소스 가져오기, 출력 데이터 재읽기 및 설치 | 통과 |
 | 동일 실기 (테스터 확인) | 한글화된 게임 정상 실행 | 통과 |
 | 동일 실기 | XDelta 배포 후보 생성, encode/decode round-trip 체크섬 검증, 원본 복원, 일반 사용자 모드 재설치 | 통과 |
 | 동일 실기 (테스터 확인) | 재설치 후 게임 정상 동작 | 통과 |
